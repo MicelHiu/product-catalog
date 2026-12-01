@@ -13,7 +13,7 @@ export default function CatalogPage() {
 
     return (
         <main className="mx-auto max-w-5xl p-4 sm:p-8">
-            <h1 className="mb-4 text-3xl font-bold text-text">Product Catalog</h1>
+            <h1 className="mb-4 text-3xl font-bold text-text text-center">Product Catalog</h1>
             <Breadcrumb selected={selected} />
             <FilterBar
                 categories={categories}

@@ -4,20 +4,33 @@ function FilterSelect({ label, name, value, options, disabled, onChange }) {
     return (
         <label className="flex flex-col gap-1 text-sm font-medium">
             {label}
-            <select 
-                name={name}
-                value={value}
-                disabled={disabled}
-                onChange={(event) => onChange(name, event.target.value)}
-                className="rounded border border-dim bg-white p-2 focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:bg-foreground disabled:text-dim"
-            >
-                <option value="">Pilih {label}</option>
-                {options.map((option) => (
-                    <option key={option.id} value={option.id}>
-                        {option.name}
-                    </option>
-                ))}
-            </select>
+            <span className="relative">
+                <select
+                    name={name}
+                    value={value}
+                    disabled={disabled}
+                    onChange={(event) => onChange(name, event.target.value)}
+                    className="peer w-full appearance-none rounded border border-dim bg-white p-2 pr-10 focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:bg-foreground disabled:text-dim"
+                >
+                    <option value="">Pilih {label}</option>
+                    {options.map((option) => (
+                        <option key={option.id} value={option.id}>
+                            {option.name}
+                        </option>
+                    ))}
+                </select>
+                {/* panah custom agar jaraknya dari tepi bisa diatur */}
+                <svg
+                    aria-hidden="true"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-text peer-disabled:text-dim"
+                >
+                    <path d="m4 6 4 4 4-4" />
+                </svg>
+            </span>
         </label>
     )
 }
