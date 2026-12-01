@@ -8,8 +8,8 @@ function FilterSelect({ label, name, value, options, disabled, onChange }) {
                 name={name}
                 value={value}
                 disabled={disabled}
-                onChange={(even) => onChange(name, event.target.value)}
-                className="rounded border border-gray-300 bg-white p-2 disabled:cursor-not-allowed disabled:bg-gray-100"
+                onChange={(event) => onChange(name, event.target.value)}
+                className="rounded border border-dim bg-white p-2 focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:bg-foreground disabled:text-dim"
             >
                 <option value="">Pilih {label}</option>
                 {options.map((option) => (
@@ -33,7 +33,7 @@ export default function FilterBar({ categories, subCategories, brands, selected 
         : null
     
     const getValue = (name, current) =>
-        pendingParams ? (pendingParams.gget(name) ?? '') : (current?.id ?? '')
+        pendingParams ? (pendingParams.get(name) ?? '') : (current?.id ?? '')
 
     function handleChange(name, value) {
         const params = new URLSearchParams(searchParams)
@@ -43,7 +43,7 @@ export default function FilterBar({ categories, subCategories, brands, selected 
 
         //induk berubah, maka pilihan anak harus dihapus
         if (name === 'category') {
-            params.delete('subcatory')
+            params.delete('subcategory')
             params.delete('brand')
         }
         if(name === 'subcategory') params.delete('brand')
@@ -80,7 +80,7 @@ export default function FilterBar({ categories, subCategories, brands, selected 
             <button
                 type="button"
                 onClick={() => setSearchParams({})}
-                className="self-end rounded bg-blue-600 p-2 font-medium text-white hover:bg-blue-700"
+                className="self-end rounded-xl bg-accent p-2 font-medium text-white hover:bg-accent/90 hover:"
             >
                 Reset Filter
             </button>

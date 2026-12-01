@@ -1,15 +1,14 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.jsx'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import CataglogPage from './pages/CatalogPages.jsx'
+import CatalogPage from './pages/CatalogPages.jsx'
 import { catalogLoader } from './loaders/catalogLoader.js'
 
 const router = createBrowserRouter([
   {
     path: '/',
-    element: <CataglogPage />,
+    element: <CatalogPage />,
     loader: catalogLoader,
     hydrateFallbackElement: <p className='p-8'>Loading...</p>,
   },

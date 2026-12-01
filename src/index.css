@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+@theme {
+  --color-background: #f6efe6;
+  --color-foreground: #E9DCCB;
+  --color-text: #2B1D14;
+  --color-accent: #A8643A;
+  --color-dim: #8C7B6B;
+}
+
+body {
+  @apply bg-background text-text;
+}

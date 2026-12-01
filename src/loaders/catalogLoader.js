@@ -12,7 +12,7 @@ export async function catalogLoader({ request }) {
     const subCategories = data.subCategories.filter((s) => s.categoryId === category?.id)
     const subCategory = subCategories.find((s) => s.id === params.get('subcategory'))
     const brands = data.brands.filter((b) => b.subCategoryId === subCategory?.id)
-    const brand = data.brands.find((b) => b.id === params.get('brand'))
+    const brand = brands.find((b) => b.id === params.get('brand'))
 
     //4. filter produk: product > brand > subCategory > category
     const products = data.products.filter((product) => {
