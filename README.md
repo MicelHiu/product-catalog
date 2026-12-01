@@ -11,7 +11,6 @@ https://catalog-eight-iota.vercel.app/
 ![filter](public/images/filter%20visuals.png)
 
 ## Tech Stack
-
 - React 19 and Vite
 - React Router DOM 7 (Data API: `createBrowserRouter` and `loader`)
 - Tailwind CSS 4
@@ -19,7 +18,6 @@ https://catalog-eight-iota.vercel.app/
 - deployment: Vercel
 
 ## Folder Structure
-
 ```text
 src/
 ├── components/
@@ -33,7 +31,6 @@ src/
 ```
 
 ## Approach
-
 1. **URL as the source of truth.** Selected filters are stored as search params, for example `/?category=C1&subcategory=S1&brand=B1`. Filters survive a browser refresh without any extra state.
 2. **Data processing in the `loader`.** `catalogLoader` simulates a 300 ms fetch delay, reads the search params, determines the options for each dropdown, and filters the products.
 3. **Cascading validation.** A sub-category is accepted only if it belongs to the selected category, and a brand only if it belongs to the selected sub-category. Mismatched URL values are ignored.
