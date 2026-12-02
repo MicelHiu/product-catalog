@@ -24,11 +24,18 @@ export async function catalogLoader({ request }) {
         )
     })
 
+    const hasCategory = params.has('category')
+    const hasSub = params.has('subcategory')
+    const hasBrand = params.has('brand')
+
+    const invalid = (hasCategory && !category) || (hasSub && !subCategory) || (hasBrand && !brand)
+
     return {
         categories: data.categories,
         subCategories,
         brands,
         products,
+        invalid,
         selected: { category, subCategory, brand },
     }
 }

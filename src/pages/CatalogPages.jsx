@@ -9,7 +9,7 @@ const rupiah = new Intl.NumberFormat('id-ID', {
 })
 
 export default function CatalogPage() {
-    const { categories, subCategories, brands, products, selected } = useLoaderData();
+    const { categories, subCategories, brands, products, selected, invalid } = useLoaderData();
 
     return (
         <main className="mx-auto max-w-5xl p-4 sm:p-8">
@@ -22,14 +22,18 @@ export default function CatalogPage() {
                 selected={selected}
             />
             <section aria-label="Products">
-                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {products.map((product) => (
-                        <li key={product.id} className="rounded border border-dim/30 bg-foreground p-4">
-                            <h2 className="font-medium">{product.name}</h2>
-                            <p className="mt-1">{rupiah.format(product.price)}</p>
-                        </li>
-                    ))}
-                </ul>
+                {invalid ? (
+                    <p className="text-center text-dim">Product doesn't exist</p>    
+                ) : (
+                    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {products.map((product) => (
+                            <li key={product.id} className="rounded border border-dim/30 bg-foreground p-4">
+                                <h2 className="font-medium">{product.name}</h2>
+                                <p className="mt-1">{rupiah.format(product.price)}</p>
+                            </li>
+                        ))}
+                    </ul>
+                )}
             </section>
         </main>
     )
